@@ -425,3 +425,16 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = String
 setTimeout(() => {
   document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
 }, 100);
+
+// Email reveal (same as thothi.app): the address never appears in the HTML; it is assembled only on click.
+const MAIL = { user: 'developer', host: ['br', 'com', 'thothi'] };
+function mailAddr() { return MAIL.user + String.fromCharCode(64) + MAIL.host.slice().reverse().join('.'); }
+document.addEventListener('click', e => {
+  const b = e.target.closest ? e.target.closest('[data-reveal-email]') : null;
+  if (!b) return;
+  const a = document.createElement('a');
+  a.href = 'mai' + 'lto:' + mailAddr();
+  a.textContent = mailAddr();
+  b.parentNode.replaceChild(a, b);
+  a.focus();
+});
