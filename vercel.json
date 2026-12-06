@@ -11,6 +11,11 @@
   ],
   "redirects": [
     {
+      "source": "/support{/}?",
+      "destination": "/#faq",
+      "statusCode": 301
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
