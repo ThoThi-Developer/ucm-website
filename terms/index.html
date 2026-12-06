@@ -110,6 +110,8 @@
 
     a { color: #2DD4BF; text-decoration: none; }
     a:hover { text-decoration: underline; }
+    .reveal-email { background: none; border: 0; padding: 0; font: inherit; color: #2DD4BF; cursor: pointer; }
+    .reveal-email:hover { text-decoration: underline; }
 
     [data-lang] { display: none; }
     [data-lang].active { display: block; }
@@ -212,8 +214,9 @@
 
       <section>
         <h2>9. Changes and contact</h2>
-        <p>If we change these terms, we will update the date above. Questions? Email
-          <a href="mailto:developer@thothi.com.br">developer@thothi.com.br</a>.</p>
+        <p>If we change these terms, we will update the date above. Questions?
+          <button type="button" class="reveal-email" data-reveal-email>Show email address</button></p>
+        <noscript><p>developer [at] thothi [dot] com [dot] br</p></noscript>
       </section>
 
     </div>
@@ -281,8 +284,9 @@
 
       <section>
         <h2>9. Alterações e contato</h2>
-        <p>Se alterarmos estes termos, atualizaremos a data acima. Dúvidas? Escreva para
-          <a href="mailto:developer@thothi.com.br">developer@thothi.com.br</a>.</p>
+        <p>Se alterarmos estes termos, atualizaremos a data acima. Dúvidas?
+          <button type="button" class="reveal-email" data-reveal-email>Mostrar endereço de e-mail</button></p>
+        <noscript><p>developer [arroba] thothi [ponto] com [ponto] br</p></noscript>
       </section>
 
     </div>

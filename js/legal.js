@@ -31,3 +31,18 @@
       });
     })();
   
+
+// Email reveal (same as thothi.app and the home page): the address never appears in the HTML.
+(function () {
+  var MAIL = { user: 'developer', host: ['br', 'com', 'thothi'] };
+  function addr() { return MAIL.user + String.fromCharCode(64) + MAIL.host.slice().reverse().join('.'); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-reveal-email]') : null;
+    if (!b) return;
+    var a = document.createElement('a');
+    a.href = 'mai' + 'lto:' + addr();
+    a.textContent = addr();
+    b.parentNode.replaceChild(a, b);
+    a.focus();
+  });
+})();

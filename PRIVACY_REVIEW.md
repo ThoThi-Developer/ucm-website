@@ -1,6 +1,10 @@
 # Privacy policy review — 6 Dec 2026
 
-The policy at `/privacy` says "Last updated: May 2026". This file compares it with what the app does on `feat/1.20` (code read on 6 Dec 2026). **The policy has not been edited.** Each gap below needs Thomas's decision.
+The policy at `/privacy` says "Last updated: May 2026". This file compares it with what the app does on `feat/1.20` (code read on 6 Dec 2026). **Status (6 Dec 2026, later the same day): Thomas approved; the policy was rewritten (EN and PT, "Last updated: December 2026") to close every point below.** Kept here as the record of why.
+
+**Correction to point 2:** the app's MetricKit crash summaries are *not* shareable with support. Nothing outside `UCMDiagnosticReporter` reads them, so they never leave the device. Report a Bug sends only app version, iOS version and device model. The new policy says exactly that.
+
+**Still open — check on a device:** whether Settings → Reset All Data also deletes the iCloud copy. It uses `context.delete(model:)`, a batch delete, and batch deletes may not be mirrored to CloudKit. The new policy promises only what is certain: Reset All Data clears the app, and the iCloud copy is removed from iOS Settings → iCloud → Manage Storage. If the reset does sync, §8 can say so.
 
 Checked in the app: Info.plist permission strings, `PrivacyInfo.xcprivacy`, framework imports, every `URLSession`/`https://` use (none: the app makes no network calls of its own), the models (no image data is stored), the scanner, notifications, the support email and "Reset all data".
 

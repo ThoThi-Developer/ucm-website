@@ -108,6 +108,8 @@
 
     a { color: #2DD4BF; text-decoration: none; }
     a:hover { text-decoration: underline; }
+    .reveal-email { background: none; border: 0; padding: 0; font: inherit; color: #2DD4BF; cursor: pointer; }
+    .reveal-email:hover { text-decoration: underline; }
 
     [data-lang] { display: none; }
     [data-lang].active { display: block; }
@@ -136,11 +138,11 @@
 
     <div data-lang="en" class="active">
       <h1>Privacy Policy</h1>
-      <p>Last updated: May 2026</p>
+      <p>Last updated: December 2026</p>
     </div>
     <div data-lang="pt-BR">
       <h1>Política de Privacidade</h1>
-      <p>Última atualização: maio de 2026</p>
+      <p>Última atualização: dezembro de 2026</p>
     </div>
   </header>
 
@@ -150,16 +152,17 @@
     <div data-lang="en" class="active">
 
       <div class="highlight">
-        <strong>Short version:</strong> Your financial data never leaves your devices.
-        We do not collect, store, or share any personal information.
+        <strong>Short version:</strong> Your financial data stays on your devices and in your own
+        iCloud. It never reaches us. We do not collect, store, or share any personal information.
       </div>
 
       <section>
         <h2>1. What data the app stores</h2>
         <p>
-          ucm allows you to record personal financial transactions, set budgets,
-          and track spending. All of this information is stored <strong>exclusively on
-          your device</strong> using Apple's SwiftData framework.
+          ucm stores what you enter or import: transactions, accounts, credit cards, recurring
+          payments, installments, budgets, goals, categories, mileage, net worth history, and
+          milestones. All of it is stored <strong>on your device</strong> using Apple's SwiftData
+          framework.
         </p>
         <p>
           If you choose to enable iCloud sync, your data is synced between your own
@@ -173,13 +176,14 @@
         <h2>2. Data we do not collect</h2>
         <p>We do not collect:</p>
         <ul>
-          <li>Names, email addresses, or any contact information</li>
+          <li>Names, email addresses, or any contact information (unless you email us, see section 11)</li>
           <li>Financial amounts, categories, or transaction history</li>
           <li>Device identifiers or advertising IDs</li>
-          <li>Location data</li>
-          <li>Usage analytics or crash reports</li>
+          <li>Location data. The app does not use your location.</li>
+          <li>Usage analytics. The app contains no analytics code.</li>
         </ul>
-        <p>There are no accounts, no logins, and no sign-up of any kind.</p>
+        <p>There are no accounts, no logins, and no sign-up of any kind. The app does not send
+          your data to our servers or to anyone else's.</p>
       </section>
 
       <section>
@@ -188,22 +192,60 @@
           ucm includes Smart Scan, an optional receipt scanner. Smart Scan reads
           receipts <strong>entirely on your device</strong> using Apple's on-device
           Vision framework, extracting the vendor, amount, date, and category from
-          the photo. Receipt images are processed on your device only — they are
-          never uploaded, sent to any server, or shared with us or any third party.
+          the photo. Receipt images are processed on your device only. They are
+          never uploaded, sent to any server, or shared with us or any third party,
+          and the app does not keep them after the scan.
           No API key and no internet connection are required.
         </p>
-      </section>
-
-      <section>
-        <h2>4. Third-party SDKs and frameworks</h2>
         <p>
-          The app uses no third-party analytics, advertising, or tracking SDKs.
-          It uses only Apple's first-party frameworks (SwiftUI, SwiftData, Vision, StoreKit, CloudKit).
+          To scan, ucm asks for access to your <strong>camera</strong> or your
+          <strong>photo library</strong>. It uses them only when you scan a receipt. You can
+          change this at any time in iOS Settings → Privacy &amp; Security.
         </p>
       </section>
 
       <section>
-        <h2>5. Purchases</h2>
+        <h2>4. Other features and your data</h2>
+        <ul>
+          <li><strong>CSV import.</strong> Bank, card, and odometer files you choose are read on your
+            device. Nothing is uploaded.</li>
+          <li><strong>CSV export.</strong> The file is created on your device and goes only where you
+            choose to share it.</li>
+          <li><strong>Notifications.</strong> Reminders (for example a card payment that is due) are
+            scheduled on your device, not sent from a server. They can show an amount on your
+            Lock Screen. Turn them off in the app's Settings or in iOS Settings → Notifications → ucm.</li>
+          <li><strong>Widgets.</strong> Home Screen and Lock Screen widgets show balances and amounts
+            from the app's data on your device.</li>
+          <li><strong>Siri and Shortcuts.</strong> If you use them with ucm, your request is handled by
+            Apple, and Apple's privacy policy applies. ucm saves the result on your device.</li>
+          <li><strong>Face ID / Touch ID lock.</strong> iOS checks your face or fingerprint. ucm only
+            learns whether the check succeeded and never sees biometric data.</li>
+          <li><strong>Mileage.</strong> Odometer readings are ones you type in or import. ucm does not
+            track your location.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Third-party SDKs and frameworks</h2>
+        <p>
+          The app uses no third-party analytics, advertising, or tracking SDKs.
+          It uses only Apple's first-party frameworks, such as SwiftUI, SwiftData, CloudKit, Vision,
+          StoreKit, WidgetKit, App Intents, UserNotifications, and LocalAuthentication.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Crash reports and statistics from Apple</h2>
+        <p>
+          If you have chosen to share analytics with app developers (iOS Settings → Privacy &amp;
+          Security → Analytics &amp; Improvements), Apple may give us crash reports and aggregated
+          usage statistics for ucm. They do not identify you, and we use them only to fix problems.
+          The app's own crash diagnostics stay on your device and are never sent to us.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Purchases</h2>
         <p>
           ucm offers a one-time in-app purchase to unlock Pro features.
           All purchases are processed by Apple through the App Store.
@@ -212,17 +254,23 @@
       </section>
 
       <section>
-        <h2>6. Data deletion</h2>
+        <h2>8. Data deletion</h2>
         <p>
-          Because all data is stored on your device (and optionally in your own
-          iCloud account), you can delete all app data at any time by uninstalling
-          the app. No data remains on any server after deletion because no data was
-          ever sent to ours.
+          In the app, Settings → <strong>Reset All Data</strong> deletes your transactions, accounts,
+          cards, budgets, goals, and the rest (your categories are kept).
+        </p>
+        <p>
+          Uninstalling the app removes its data from that device only. If you use iCloud sync, a copy
+          stays in your iCloud. To remove it, go to iOS Settings → [your name] → iCloud →
+          Manage Storage → ucm.
+        </p>
+        <p>
+          No data remains on our servers, because none was ever sent to us.
         </p>
       </section>
 
       <section>
-        <h2>7. Children's privacy</h2>
+        <h2>9. Children's privacy</h2>
         <p>
           The app does not knowingly collect any data from anyone,
           including children under the age of 13.
@@ -230,7 +278,7 @@
       </section>
 
       <section>
-        <h2>8. Changes to this policy</h2>
+        <h2>10. Changes to this policy</h2>
         <p>
           If we ever add features that collect data, this policy will be updated
           before that feature ships and you will be notified within the app.
@@ -238,10 +286,17 @@
       </section>
 
       <section>
-        <h2>9. Contact</h2>
+        <h2>11. Contact and support email</h2>
         <p>
           Questions about this privacy policy?<br />
-          Email us at <a href="mailto:developer@thothi.com.br">developer@thothi.com.br</a>
+          <button type="button" class="reveal-email" data-reveal-email>Show email address</button>
+        </p>
+        <noscript><p>developer [at] thothi [dot] com [dot] br</p></noscript>
+        <p>
+          If you email us, including through <strong>Report a Bug</strong> or <strong>Send Feedback</strong>
+          in the app, we receive your email address and your message. Report a Bug fills in your app version,
+          iOS version, and device model, which you can see and edit before sending. We use your email only to
+          reply, never share it, and delete it if you ask.
         </p>
         <p>
           ucm is published by <strong>ThoThi Technologies</strong>, Langley, British Columbia, Canada
@@ -255,17 +310,18 @@
     <div data-lang="pt-BR">
 
       <div class="highlight">
-        <strong>Resumo:</strong> Seus dados financeiros nunca saem dos seus dispositivos.
-        Não coletamos, armazenamos ou compartilhamos nenhuma informação pessoal.
+        <strong>Resumo:</strong> Seus dados financeiros ficam nos seus dispositivos e no seu próprio
+        iCloud. Eles nunca chegam até nós. Não coletamos, armazenamos nem compartilhamos nenhuma
+        informação pessoal.
       </div>
 
       <section>
         <h2>1. Quais dados o aplicativo armazena</h2>
         <p>
-          O ucm permite registrar transações financeiras pessoais, definir orçamentos
-          e acompanhar seus gastos. Todas essas informações são armazenadas
-          <strong>exclusivamente no seu dispositivo</strong>, utilizando o framework
-          SwiftData da Apple.
+          O ucm armazena o que você registra ou importa: transações, contas, cartões de crédito,
+          pagamentos recorrentes, parcelamentos, orçamentos, metas, categorias, quilometragem,
+          histórico de patrimônio e conquistas. Tudo fica armazenado <strong>no seu dispositivo</strong>,
+          usando o framework SwiftData da Apple.
         </p>
         <p>
           Se você optar por ativar a sincronização com o iCloud, seus dados são
@@ -280,13 +336,14 @@
         <h2>2. Dados que não coletamos</h2>
         <p>Não coletamos:</p>
         <ul>
-          <li>Nomes, e-mails ou qualquer informação de contato</li>
+          <li>Nomes, e-mails ou qualquer informação de contato (a menos que você nos escreva; veja a seção 11)</li>
           <li>Valores financeiros, categorias ou histórico de transações</li>
           <li>Identificadores de dispositivo ou IDs de publicidade</li>
-          <li>Dados de localização</li>
-          <li>Análises de uso ou relatórios de falha</li>
+          <li>Dados de localização. O aplicativo não usa a sua localização.</li>
+          <li>Análises de uso. O aplicativo não contém nenhum código de análise.</li>
         </ul>
-        <p>Não há contas, logins ou cadastros de nenhum tipo.</p>
+        <p>Não há contas, logins ou cadastros de nenhum tipo. O aplicativo não envia seus dados para
+          os nossos servidores nem para os de ninguém.</p>
       </section>
 
       <section>
@@ -296,23 +353,60 @@
           os recibos <strong>inteiramente no seu dispositivo</strong>, usando o
           framework Vision da Apple, extraindo o estabelecimento, o valor, a data e a
           categoria a partir da foto. As imagens dos recibos são processadas apenas
-          no seu dispositivo — nunca são enviadas para servidores nem compartilhadas
-          conosco ou com terceiros. Não é necessária nenhuma chave de API nem conexão
-          com a internet.
+          no seu dispositivo. Nunca são enviadas para servidores nem compartilhadas
+          conosco ou com terceiros, e o aplicativo não as guarda depois da leitura.
+          Não é necessária nenhuma chave de API nem conexão com a internet.
         </p>
-      </section>
-
-      <section>
-        <h2>4. SDKs e frameworks de terceiros</h2>
         <p>
-          O aplicativo não utiliza nenhum SDK de análise, publicidade ou
-          rastreamento de terceiros. Apenas frameworks oficiais da Apple
-          (SwiftUI, SwiftData, Vision, StoreKit, CloudKit) são utilizados.
+          Para ler um recibo, o ucm pede acesso à sua <strong>câmera</strong> ou à sua
+          <strong>fototeca</strong>. Ele só os usa quando você lê um recibo. Você pode mudar isso a
+          qualquer momento em Ajustes do iOS → Privacidade e Segurança.
         </p>
       </section>
 
       <section>
-        <h2>5. Compras</h2>
+        <h2>4. Outros recursos e os seus dados</h2>
+        <ul>
+          <li><strong>Importar CSV.</strong> Os arquivos de banco, cartão e hodômetro que você escolhe são
+            lidos no seu dispositivo. Nada é enviado.</li>
+          <li><strong>Exportar CSV.</strong> O arquivo é criado no seu dispositivo e vai só para onde você
+            decidir compartilhá-lo.</li>
+          <li><strong>Notificações.</strong> Os lembretes (por exemplo, uma fatura de cartão a vencer) são
+            agendados no seu dispositivo, não enviados por um servidor. Eles podem mostrar um valor na Tela
+            Bloqueada. Desative nos Ajustes do app ou em Ajustes do iOS → Notificações → ucm.</li>
+          <li><strong>Widgets.</strong> Os widgets da Tela de Início e da Tela Bloqueada mostram saldos e
+            valores a partir dos dados do app no seu dispositivo.</li>
+          <li><strong>Siri e Atalhos.</strong> Se você os usa com o ucm, o seu pedido é tratado pela Apple, e
+            vale a política de privacidade da Apple. O ucm salva o resultado no seu dispositivo.</li>
+          <li><strong>Bloqueio com Face ID / Touch ID.</strong> Quem confere o seu rosto ou a sua digital é o
+            iOS. O ucm só fica sabendo se a verificação deu certo e nunca vê dados biométricos.</li>
+          <li><strong>Quilometragem.</strong> As leituras do hodômetro são as que você digita ou importa. O ucm
+            não rastreia a sua localização.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. SDKs e frameworks de terceiros</h2>
+        <p>
+          O aplicativo não utiliza nenhum SDK de análise, publicidade ou rastreamento de terceiros.
+          Apenas frameworks oficiais da Apple são utilizados, como SwiftUI, SwiftData, CloudKit, Vision,
+          StoreKit, WidgetKit, App Intents, UserNotifications e LocalAuthentication.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Relatórios de falha e estatísticas da Apple</h2>
+        <p>
+          Se você escolheu compartilhar análises com os desenvolvedores de apps (Ajustes do iOS →
+          Privacidade e Segurança → Análise e Melhorias), a Apple pode nos enviar relatórios de falha e
+          estatísticas agregadas de uso do ucm. Eles não identificam você, e só os usamos para corrigir
+          problemas. Os diagnósticos de falha do próprio app ficam no seu dispositivo e nunca são enviados
+          para nós.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Compras</h2>
         <p>
           O ucm oferece uma compra única dentro do aplicativo para desbloquear os
           recursos Pro. Todas as compras são processadas pela Apple através da
@@ -321,17 +415,23 @@
       </section>
 
       <section>
-        <h2>6. Exclusão de dados</h2>
+        <h2>8. Exclusão de dados</h2>
         <p>
-          Como todos os dados ficam armazenados no seu dispositivo (e, opcionalmente,
-          na sua própria conta do iCloud), você pode excluir todos os dados do
-          aplicativo a qualquer momento desinstalando-o. Nenhum dado permanece em
-          servidores após a exclusão, pois nenhum dado foi enviado aos nossos.
+          No app, Ajustes → <strong>Redefinir Todos os Dados</strong> apaga suas transações, contas,
+          cartões, orçamentos, metas e o restante (suas categorias são mantidas).
+        </p>
+        <p>
+          Desinstalar o app remove os dados apenas daquele dispositivo. Se você usa a sincronização com o
+          iCloud, uma cópia fica no seu iCloud. Para removê-la, vá em Ajustes do iOS → [seu nome] → iCloud →
+          Gerenciar Armazenamento → ucm.
+        </p>
+        <p>
+          Nenhum dado permanece nos nossos servidores, porque nenhum dado foi enviado para nós.
         </p>
       </section>
 
       <section>
-        <h2>7. Privacidade infantil</h2>
+        <h2>9. Privacidade infantil</h2>
         <p>
           O aplicativo não coleta intencionalmente dados de ninguém, incluindo
           crianças menores de 13 anos.
@@ -339,7 +439,7 @@
       </section>
 
       <section>
-        <h2>8. Alterações nesta política</h2>
+        <h2>10. Alterações nesta política</h2>
         <p>
           Caso passemos a oferecer recursos que coletem dados, esta política será
           atualizada antes do lançamento desse recurso e você será notificado dentro
@@ -348,10 +448,18 @@
       </section>
 
       <section>
-        <h2>9. Contato</h2>
+        <h2>11. Contato e e-mail de suporte</h2>
         <p>
           Dúvidas sobre esta política de privacidade?<br />
-          Envie um e-mail para <a href="mailto:developer@thothi.com.br">developer@thothi.com.br</a>
+          <button type="button" class="reveal-email" data-reveal-email>Mostrar endereço de e-mail</button>
+        </p>
+        <noscript><p>developer [arroba] thothi [ponto] com [ponto] br</p></noscript>
+        <p>
+          Se você nos enviar um e-mail, inclusive por <strong>Reportar um Erro</strong> ou
+          <strong>Enviar Feedback</strong> no app, recebemos o seu endereço de e-mail e a sua mensagem.
+          Reportar um Erro preenche a versão do app, a versão do iOS e o modelo do aparelho, que você vê e pode
+          editar antes de enviar. Usamos o seu e-mail só para responder, nunca o compartilhamos e o apagamos se
+          você pedir.
         </p>
         <p>
           O ucm é publicado pela <strong>ThoThi Technologies</strong>, Langley, Colúmbia Britânica, Canadá
